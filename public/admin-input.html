@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - SPX & MAG 7 Daily Levels</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .input-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-header h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            min-height: 350px;
+            padding: 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            resize: vertical;
+            line-height: 1.6;
+            color: #2c3e50;
+            transition: border-color 0.3s;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        .textarea-hint {
+            font-size: 12px;
+            color: #95a5a6;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-clear {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .btn-clear:hover {
+            background: #bdc3c7;
+        }
+
+        .btn-preview {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-preview:hover {
+            background: #2980b9;
+        }
+
+        .status-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .info-box {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .info-box strong {
+            color: #3498db;
+        }
+
+        .template-btns {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 12px;
+            background: #ecf0f1;
+            color: #2c3e50;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-small:hover {
+            background: #bdc3c7;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .card-content {
+                padding: 20px;
+            }
+
+            .form-group textarea {
+                min-height: 200px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="input-card">
+            <div class="card-header">
+                <h1>🔐 Admin Dashboard</h1>
+                <p>Submit today's trading levels</p>
+            </div>
+
+            <div class="card-content">
+                <div class="info-box">
+                    <strong>📌 Instructions:</strong> Paste your raw trading analysis text below. The system will automatically format and display it for users.
+                </div>
+
+                <div class="template-btns">
+                    <button type="button" class="btn-small" onclick="loadTemplate()">Load Template</button>
+                    <button type="button" class="btn-small" onclick="loadLastEntry()">Load Last Entry</button>
+                </div>
+
+                <form id="adminForm">
+                    <div class="form-group">
+                        <label for="tradingNotes">Trading Levels Data:</label>
+                        <textarea id="tradingNotes" placeholder="GEX CEILING (call wall)    :  6,775  →  +76 pts above SPX   (1.0 ATR away)&#10;GEX FLIP (regime boundary) :  6,540  →  -159 pts below SPX  (2.2 ATR away)&#10;STRONGEST MAGNET (GEX+OI)  :  6,670  →  -29 pts below SPX   (0.4 ATR away)&#10;..."></textarea>
+                        <div class="textarea-hint">ℹ️ Paste your trading level data, ATR calculations, and market analysis</div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-submit">📤 Publish Levels</button>
+                        <button type="button" class="btn btn-preview" onclick="showPreview()">👁️ Preview</button>
+                        <button type="button" class="btn btn-clear" onclick="clearForm()">Clear</button>
+                    </div>
+
+                    <div id="statusMessage"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🔒 Admin Panel | Last updated: <span id="lastUpdate">Never</span></p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('adminForm');
+        const textarea = document.getElementById('tradingNotes');
+        const statusMessage = document.getElementById('statusMessage');
+        const lastUpdateSpan = document.getElementById('lastUpdate');
+
+        // Load template
+        function loadTemplate() {
+            const template = `GEX CEILING (call wall)    :  6,775  →  +76 pts above SPX   (1.0 ATR away)
+GEX FLIP (regime boundary) :  6,540  →  -159 pts below SPX  (2.2 ATR away)
+STRONGEST MAGNET (GEX+OI)  :  6,670  →  -29 pts below SPX   (0.4 ATR away)
+
+ATR LEVELS — YOUR INTRADAY GUIDE
+
+Level           Price     Distance    Notes
++2 ATR          6,847     +148 pts    Breakout extension — strong bull day
+GEX Ceiling     6,775     +76 pts     Natural resistance — stall/reject zone
++1 ATR          6,773     +74 pts     First upside target
+
+STRONGEST MAGNET 6,670    -29 pts     Price gravity — likely to test this
+SPX ENTRY       6,699     —           Entry price
+
+-1 ATR          6,625     -74 pts     First downside target
+GEX Flip        6,540     -159 pts    Regime boundary
+-2 ATR          6,552     -147 pts    Near the flip — major bear trigger
+
+THE THREE LEVELS THAT DEFINE TODAY:
+
+6,773 / 6,775 (+1 ATR = GEX Ceiling) — Strong resistance confluence
+
+6,670 (Strongest GEX+OI Magnet) — 29 pts below SPX. Highest combined score.
+
+6,540 (Gamma Flip) — 159 pts below SPX. Major level definition.`;
+            textarea.value = template;
+        }
+
+        // Load last entry
+        function loadLastEntry() {
+            const saved = localStorage.getItem('lastTradingNotes');
+            if (saved) {
+                textarea.value = saved;
+                showStatus('Last entry loaded', 'success');
+            } else {
+                showStatus('No previous entry found', 'error');
+            }
+        }
+
+        // Clear form
+        function clearForm() {
+            if (confirm('Clear all content?')) {
+                textarea.value = '';
+                textarea.focus();
+            }
+        }
+
+        // Show preview
+        function showPreview() {
+            const notes = textarea.value.trim();
+            if (!notes) {
+                showStatus('Please enter trading notes first', 'error');
+                return;
+            }
+            window.open('/preview?data=' + encodeURIComponent(notes), '_blank');
+        }
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const notes = textarea.value.trim();
+            if (!notes) {
+                showStatus('Please enter trading notes', 'error');
+                return;
+            }
+
+            showStatus('Publishing...', 'loading');
+
+            try {
+                const response = await fetch('/api/trading-notes', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ notes })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to publish notes');
+                }
+
+                const data = await response.json();
+                showStatus('✅ Levels published successfully! Users can now view at /levels', 'success');
+                localStorage.setItem('lastTradingNotes', notes);
+                updateLastUpdate();
+                
+            } catch (error) {
+                showStatus('❌ Error: ' + error.message, 'error');
+            }
+        });
+
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message status-${type}`;
+            if (type === 'success' || type === 'error') {
+                setTimeout(() => {
+                    statusMessage.textContent = '';
+                    statusMessage.className = '';
+                }, 5000);
+            }
+        }
+
+        function updateLastUpdate() {
+            const now = new Date();
+            lastUpdateSpan.textContent = now.toLocaleTimeString();
+        }
+
+        // Load last notes if available
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('lastTradingNotes');
+            if (saved) {
+                textarea.value = saved;
+            }
+            
+            // Check last update time
+            const lastUpdate = localStorage.getItem('lastUpdateTime');
+            if (lastUpdate) {
+                lastUpdateSpan.textContent = lastUpdate;
+            }
+        });
+
+        // Auto-save notes
+        textarea.addEventListener('blur', () => {
+            if (textarea.value.trim()) {
+                localStorage.setItem('lastTradingNotes', textarea.value);
+            }
+        });
+    </script>
+</body>
+</html>

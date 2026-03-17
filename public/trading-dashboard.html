@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPX & MAG 7 Daily Levels</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            padding: 30px;
+            text-align: center;
+            color: white;
+            font-size: 28px;
+        }
+
+        .card-admin .card-header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .card-user .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .card-description {
+            color: #7f8c8d;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .features li {
+            padding: 8px 0;
+            font-size: 13px;
+            color: #555;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        .card-button {
+            display: block;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+        }
+
+        .card-admin .card-button {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+
+        .card-admin .card-button:hover {
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .card-user .card-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .card-user .card-button:hover {
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-content {
+                padding: 20px;
+            }
+
+            .card-header {
+                padding: 20px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 SPX Trading Levels</h1>
+            <p>Daily Market Analysis Dashboard</p>
+        </div>
+
+        <div class="cards-grid">
+            <a href="/admin" class="card card-admin">
+                <div class="card-header">🔐</div>
+                <div class="card-content">
+                    <div>
+                        <div class="card-title">Admin Panel</div>
+                        <p class="card-description">Submit and manage daily trading levels for all users to view.</p>
+                        <ul class="features">
+                            <li>Post raw trading notes</li>
+                            <li>Auto-formatted display</li>
+                            <li>Update anytime</li>
+                            <li>Auto-save drafts</li>
+                        </ul>
+                    </div>
+                    <button class="card-button">Enter Admin Portal →</button>
+                </div>
+            </a>
+
+            <a href="/levels" class="card card-user">
+                <div class="card-header">📈</div>
+                <div class="card-content">
+                    <div>
+                        <div class="card-title">Trading Levels</div>
+                        <p class="card-description">View today's key price levels, ATR targets, and market setup.</p>
+                        <ul class="features">
+                            <li>Real-time levels</li>
+                            <li>Key support/resistance</li>
+                            <li>Price magnets</li>
+                            <li>Live updates</li>
+                        </ul>
+                    </div>
+                    <button class="card-button">View Levels →</button>
+                </div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>🔄 Updates in real-time | 📱 Mobile responsive | 🎯 Easy to share</p>
+        </div>
+    </div>
+</body>
+</html>
